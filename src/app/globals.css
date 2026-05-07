@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================
+   THEME TOKENS
+========================= */
+
+@theme {
+  /* Colors */
+  --color-brand-black: #050505;
+  --color-brand-dark: #0b0b0d;
+  --color-brand-card: #121214;
+  --color-brand-card-2: #18181b;
+
+  --color-brand-red: #d71920;
+  --color-brand-red-dark: #a90f14;
+  --color-brand-red-soft: #ff2a2f;
+
+  --color-brand-white: #ffffff;
+  --color-brand-muted: #b7b7b7;
+  --color-brand-border: #2a2a2d;
+
+  /* Typography */
+  --font-heading: var(--font-bebas), "Oswald", sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-condensed: var(--font-oswald), sans-serif;
+
+  /* Radius */
+  --radius-card: 4px;
+  --radius-button: 2px;
+
+  /* Shadows */
+  --shadow-red-glow: 0 0 30px rgba(215, 25, 32, 0.35);
+  --shadow-dark-card: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* =========================
+   BASE
+========================= */
+
+body {
+  background: var(--color-brand-black);
+  color: var(--color-brand-white);
+  font-family: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+p {
+  color: var(--color-brand-muted);
+  line-height: 1.7;
+}
+
+/* =========================
+   COMPONENTS
+========================= */
+
+.container-custom {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-inline: 2rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--color-brand-red);
+  color: white;
+  padding: 11px 22px;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: var(--shadow-red-glow);
+  transition: background 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background: var(--color-brand-red-dark);
+}
+
+@media (min-width: 768px) {
+  .btn-primary {
+    padding: 14px 28px;
+    font-size: 0.875rem;
+  }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-brand-border);
+  color: white;
+  padding: 11px 22px;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-brand-red);
+  color: var(--color-brand-red);
+}
+
+@media (min-width: 768px) {
+  .btn-outline {
+    padding: 14px 28px;
+    font-size: 0.875rem;
+  }
+}
+
+.section-dark {
+  background: var(--color-brand-dark);
+  padding-block: 3.5rem;
+}
+
+.section-black {
+  background: var(--color-brand-black);
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-dark,
+  .section-black {
+    padding-block: 5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-dark,
+  .section-black {
+    padding-block: 7rem;
+  }
+}
+
+.card-gym {
+  background: var(--color-brand-card);
+  border: 1px solid var(--color-brand-border);
+  box-shadow: var(--shadow-dark-card);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card-gym:hover {
+  border-color: var(--color-brand-red);
+  transform: translateY(-4px);
+}
+
+.red-label {
+  color: var(--color-brand-red);
+  font-family: var(--font-condensed);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.heading-xl {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.heading-section {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+  color: transparent;
+}
+
+.red-gradient {
+  background: linear-gradient(
+    to right,
+    var(--color-brand-red-dark),
+    var(--color-brand-red),
+    var(--color-brand-red-soft)
+  );
+}
+
+.image-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
 }
